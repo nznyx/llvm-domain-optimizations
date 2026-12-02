@@ -1,3 +1,5 @@
+#include "../Errors.hpp"
+
 #include <csv.h>
 #include <chrono>
 #include <cstdint>
@@ -64,6 +66,21 @@ int parse(std::string_view input, Results &result, bool custom) {
 }
 
 int main(int argc, char **argv) {
+  if (argc > 1 && std::string_view(argv[1]) == "--errors") {
+    try {
+      return measureErrors(argc, argv, [](const std::string &input)
+                               -> std::optional<std::uint64_t> {
+        Results result{.digest = false};
+        int status = parse(input, result, false);
+        if (status == CSV_EPARSE) return std::nullopt;
+        if (status) throw std::runtime_error(csv_strerror(status));
+        return result.fields + result.rows;
+      });
+    } catch (const std::exception &error) {
+      std::cerr << error.what() << '\n';
+      return 1;
+    }
+  }
   if (argc < 3) {
     std::cerr << "usage: libcsv-bench REPEATS FILE.csv [FILE.csv ...]\n";
     return 2;

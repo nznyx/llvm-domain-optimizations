@@ -11,10 +11,9 @@ import sys
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
-all_passes = "error,parser-hot-inline,transition-split,x86-layout"
-modes = [("O2", "none"), ("O3", "none"), ("O3", "error"), ("O3", "x86-layout"),
+modes = [("O2", "none"), ("O3", "none"), ("O3", "error"),
          ("O3", "parser-hot-inline"), ("O3", "transition-split"),
-         ("O3", "error,x86-layout"), ("O3", all_passes), ("PGO", "none")]
+         ("O3", "reader-marginal"), ("PGO", "none")]
 
 parser = argparse.ArgumentParser(description=__doc__)
 available = sorted(p.parent.name for p in (root/"bench").glob("*/CMakeLists.txt"))

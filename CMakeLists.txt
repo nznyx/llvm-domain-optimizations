@@ -23,8 +23,8 @@ domain_plugin(ErrorHeuristic passes/error/Plugin.cpp passes/error/ErrorHeuristic
 target_compile_options(ErrorHeuristic PRIVATE -Wall -Wextra)
 target_compile_definitions(ErrorHeuristic PRIVATE
   ERROR_NAMES=$<BOOL:${ERROR_NAMES}> BEAST_ERRORS=$<BOOL:${BEAST_ERRORS}>)
-domain_plugin(X86LayoutPolicy passes/x86-layout/X86LayoutPolicy.cpp)
 domain_plugin(ParserHotInline passes/parser-hot-inline/ParserHotInline.cpp)
+domain_plugin(ReaderMarginal passes/reader-marginal/ReaderMarginal.cpp)
 domain_plugin(TransitionSplit passes/transition-split/TransitionSplit.cpp)
 
 if(BUILD_BEAST_BENCHMARK AND NOT BENCHMARK)
@@ -50,6 +50,9 @@ if(BUILD_TESTING)
     --out "${PROJECT_BINARY_DIR}/tests" ${INTEGRATION_ARGS})
   add_test(NAME parser-hot-inline COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/hot_inline.py"
     "${LLVM_TOOLS_BINARY_DIR}/opt" $<TARGET_FILE:ParserHotInline>)
+  add_test(NAME reader-marginal COMMAND "${LLVM_TOOLS_BINARY_DIR}/opt"
+    -load-pass-plugin=$<TARGET_FILE:ReaderMarginal> -passes=reader-marginal
+    -disable-output "${PROJECT_SOURCE_DIR}/tests/ir/parser-hot-inline.ll")
   add_test(NAME transition-split COMMAND "${CMAKE_COMMAND}" -E env "LLVM_BIN=${LLVM_TOOLS_BINARY_DIR}"
     sh "${PROJECT_SOURCE_DIR}/tests/transition/check.sh" $<TARGET_FILE:TransitionSplit>)
   if(BENCHMARK AND NOT BENCHMARK MATCHES "^(libcsv|libyaml)$")

@@ -1,6 +1,6 @@
 #include <trader/providers/nasdaq/itch_handler.h>
 #include <cstdint>
-#include <stdexcept>
+#include <optional>
 #include <string_view>
 
 using namespace CppTrader::ITCH;
@@ -43,17 +43,17 @@ private:
     bool onMessage(const UnknownMessage &) override { return false; }
 };
 
-std::uint64_t parse(std::string_view input) {
+std::optional<std::uint64_t> parse(std::string_view input) {
     Feed feed;
     while (!input.empty()) {
-        if (input.size() < 2) throw std::runtime_error("truncated ITCH length");
+        if (input.size() < 2) return std::nullopt;
         const auto size = (static_cast<unsigned char>(input[0]) << 8) |
                           static_cast<unsigned char>(input[1]);
         input.remove_prefix(2);
         // CppTrader's public API takes void* but only reads the message.
         if (!size || static_cast<std::size_t>(size) > input.size() ||
             !feed.ProcessMessage(const_cast<char *>(input.data()), size))
-            throw std::runtime_error("invalid ITCH message");
+            return std::nullopt;
         input.remove_prefix(size);
     }
     return feed.result;

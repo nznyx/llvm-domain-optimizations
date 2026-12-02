@@ -11,3 +11,16 @@
 ![Парные результаты ErrorHeuristic](results.png)
 
 В этой серии на Boost.Beast ускорение составило +12,8% для запросов Facebook и +8,9% для NetBSD. На hffix и CppTrader секция машинного кода совпала со сборкой `-O3`. [Полное сравнение и входы](../../measurements/README.md)
+
+## Эффект при разной доле ошибок
+
+```sh
+python3 measurements/measure-errors.py all --cpu 2 --seed 20261202 > measurements/error-rates.csv
+python3 measurements/plot-errors.py
+```
+
+Для каждого парсера сравниваются `-O3` и `-O3` с ErrorHeuristic без LTO. Драйвер получает один и тот же поток в обеих сборках. По умолчанию измеряются 0, 1, 5, 10, 25, 50 и 100% ошибок. [Сырые замеры](../../measurements/error-rates.csv)
+
+В этой серии на Intel Core i7-8700 с LLVM 23.1.6 медианы по 19 парсерам и семи долям ошибок лежат между −2,66% и +2,25%. Лучший результат у Parson при 10% ошибок, худший у jq при 100%. Общей зависимости ускорения от доли ошибок в этой серии не видно.
+
+![Эффект ErrorHeuristic при разной доле ошибок](error-rate.png)

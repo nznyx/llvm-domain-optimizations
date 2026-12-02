@@ -3,10 +3,11 @@
 #include <array>
 #include <cstdint>
 #include <limits>
+#include <optional>
 #include <stdexcept>
 #include <string_view>
 
-std::uint64_t parse(std::string_view input) {
+std::optional<std::uint64_t> parse(std::string_view input) {
     z_stream stream{};
     if (inflateInit2(&stream, MAX_WBITS + 16) != Z_OK)
         throw std::runtime_error("inflateInit2 failed");
@@ -26,6 +27,8 @@ std::uint64_t parse(std::string_view input) {
     const auto checksum = stream.adler; // zlib verifies the member's CRC32 and length.
     const bool complete = status == Z_STREAM_END && !stream.avail_in && input.empty();
     inflateEnd(&stream);
-    if (!complete) throw std::runtime_error("expected one complete gzip member");
+    if (status == Z_MEM_ERROR || status == Z_STREAM_ERROR)
+        throw std::runtime_error("inflate failed");
+    if (!complete) return std::nullopt;
     return (static_cast<std::uint64_t>(checksum) << 32) ^ bytes;
 }
