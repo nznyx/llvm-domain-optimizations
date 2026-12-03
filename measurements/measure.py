@@ -30,7 +30,10 @@ elif "all" in args.benchmarks:
 config = os.environ.get("LLVM_CONFIG", "llvm-config")
 version = subprocess.check_output([config, "--version"], text=True).strip()
 tools = Path(subprocess.check_output([config, "--bindir"], text=True).strip())
-base = root / "build" / version
+lto = os.environ.get("BENCH_LTO") or "OFF"
+if lto not in ("ON", "OFF"):
+    parser.error("BENCH_LTO must be ON or OFF")
+base = root / "build" / (version if lto == "ON" else f"{version}-native")
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()

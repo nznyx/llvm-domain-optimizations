@@ -20,7 +20,7 @@ case $mode in O2|O3|PGO) ;; *) usage ;; esac
 config=${LLVM_CONFIG:-llvm-config}
 tools=$("$config" --bindir)
 version=$("$config" --version)
-lto=${BENCH_LTO:-ON}
+lto=${BENCH_LTO:-OFF}
 case $lto in
   ON) ;;
   OFF) version="$version-native" ;;
