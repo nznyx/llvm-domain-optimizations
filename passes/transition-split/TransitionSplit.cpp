@@ -1613,11 +1613,24 @@ bool emitRunLoop(const ByteScan &scan) {
     auto &f = *scan.byte->getFunction();
     auto &m = *f.getParent();
     auto &ctx = m.getContext();
-    SmallVector<uint64_t> bits;
-    for (auto row : masks)
-        bits.append(row.begin(), row.end());
+    // Для небольшого набора масок таблица по полному значению байта
+    // помещается в 4 КиБ. Внутри серии достаточно одной загрузки и проверки.
+    const bool direct = masks.size() <= 16;
+    Constant *alphabet;
+    if (direct) {
+        SmallVector<uint8_t> entries(masks.size() * 256, 0);
+        for (size_t row = 0; row < masks.size(); ++row)
+            for (unsigned c = 0; c < 128; ++c)
+                entries[row * 256 + c] = (masks[row][c / 64] >> (c % 64)) & 1;
+        alphabet = ConstantDataArray::get(ctx, entries);
+    } else {
+        SmallVector<uint64_t> bits;
+        for (auto row : masks)
+            bits.append(row.begin(), row.end());
+        alphabet = ConstantDataArray::get(ctx, bits);
+    }
     auto *rowTable = createTable(m, ConstantDataArray::get(ctx, rows), "run.state");
-    auto *bitTable = createTable(m, ConstantDataArray::get(ctx, bits), "run.alphabet");
+    auto *bitTable = createTable(m, alphabet, "run.alphabet");
     auto *head = scan.loop.getHeader();
     auto *orig = head->splitBasicBlock(head->getFirstNonPHIIt(), "run.generic");
     auto *merged = PHINode::Create(scan.cursor->getType(), 3, "run.resume", orig->begin());
@@ -1635,21 +1648,30 @@ bool emitRunLoop(const ByteScan &scan) {
     auto *row = b.CreateLoad(b.getInt16Ty(), b.CreateInBoundsGEP(rowTable->getValueType(), rowTable,
                                                                  {b.getInt64(0), st}));
     auto *rowIndex = layout.empty() ? row : b.CreateAnd(row, b.getInt16(0x7fff));
-    auto *base = b.CreateShl(b.CreateZExt(rowIndex, b.getInt64Ty()), 1);
+    auto *base = b.CreateShl(b.CreateZExt(rowIndex, b.getInt64Ty()), direct ? 8 : 1);
     auto *at = b.CreateInBoundsGEP(bitTable->getValueType(), bitTable, {b.getInt64(0), base});
-    auto *low = b.CreateLoad(b.getInt64Ty(), at);
-    auto *high =
-        b.CreateLoad(b.getInt64Ty(), b.CreateInBoundsGEP(b.getInt64Ty(), at, b.getInt64(1)));
+    Value *low = nullptr, *high = nullptr;
+    if (!direct) {
+        low = b.CreateLoad(b.getInt64Ty(), at);
+        high = b.CreateLoad(b.getInt64Ty(), b.CreateInBoundsGEP(b.getInt64Ty(), at, b.getInt64(1)));
+    }
     b.CreateCondBr(b.CreateIsNotNull(row), loop, orig);
     merged->addIncoming(scan.cursor, init);
     b.SetInsertPoint(loop);
     auto *cur = b.CreatePHI(scan.cursor->getType(), 2);
     cur->addIncoming(scan.cursor, init);
     auto *c = b.CreateFreeze(b.CreateAlignedLoad(b.getInt8Ty(), cur, Align(1)));
-    auto *group = b.CreateSelect(b.CreateICmpULT(c, b.getInt8(64)), low, high);
-    auto *n = b.CreateZExt(b.CreateAnd(c, b.getInt8(63)), b.getInt64Ty());
-    auto *bit = b.CreateTrunc(b.CreateLShr(group, n), b.getInt1Ty());
-    b.CreateCondBr(b.CreateAnd(bit, b.CreateICmpULT(c, b.getInt8(128))), advance, orig);
+    Value *matches;
+    if (direct) {
+        auto *entry = b.CreateInBoundsGEP(b.getInt8Ty(), at, b.CreateZExt(c, b.getInt64Ty()));
+        matches = b.CreateIsNotNull(b.CreateLoad(b.getInt8Ty(), entry));
+    } else {
+        auto *group = b.CreateSelect(b.CreateICmpULT(c, b.getInt8(64)), low, high);
+        auto *n = b.CreateZExt(b.CreateAnd(c, b.getInt8(63)), b.getInt64Ty());
+        auto *bit = b.CreateTrunc(b.CreateLShr(group, n), b.getInt1Ty());
+        matches = b.CreateAnd(bit, b.CreateICmpULT(c, b.getInt8(128)));
+    }
+    b.CreateCondBr(matches, advance, orig);
     merged->addIncoming(cur, loop);
     // Проверяем конец только на ветви, которая в исходном цикле тоже дошла бы до проверки.
     // Если байт последний, исходный код получит его вместе с обработкой конца ввода.
