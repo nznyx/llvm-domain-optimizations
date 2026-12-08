@@ -1605,7 +1605,7 @@ RunMasks computeRunMasks(const ByteScan &scan) {
 bool emitRunLoop(const ByteScan &scan) {
     auto table = computeRunMasks(scan);
     const auto &masks = table.masks;
-    const auto &rows = table.rows;
+    auto &rows = table.rows;
     const auto &layout = table.layout;
     const unsigned eligible = table.eligible;
     if (!eligible)
@@ -1613,11 +1613,27 @@ bool emitRunLoop(const ByteScan &scan) {
     auto &f = *scan.byte->getFunction();
     auto &m = *f.getParent();
     auto &ctx = m.getContext();
-    // Для небольшого набора масок таблица по полному значению байта
-    // помещается в 4 КиБ. Внутри серии достаточно одной загрузки и проверки.
+    // Каждый байт хранит биты разрешённых строк. Старший бит строки
+    // остаётся признаком записи, младшие 15 бит выбирают алфавит.
     const bool direct = masks.size() <= 16;
+    const bool transposed = direct && masks.size() * 256 > 2048;
+
     Constant *alphabet;
-    if (direct) {
+    if (transposed) {
+        SmallVector<uint16_t> entries(256, 0);
+        for (size_t row = 1; row < masks.size(); ++row) {
+            uint16_t bit = 1u << (row - 1);
+            for (unsigned c = 0; c < 128; ++c)
+                if ((masks[row][c / 64] >> (c % 64)) & 1)
+                    entries[c] |= bit;
+        }
+        for (auto &row : rows) {
+            unsigned index = row & 0x7fff;
+            if (index)
+                row = (row & 0x8000) | (1u << (index - 1));
+        }
+        alphabet = ConstantDataArray::get(ctx, entries);
+    } else if (direct) {
         SmallVector<uint8_t> entries(masks.size() * 256, 0);
         for (size_t row = 0; row < masks.size(); ++row)
             for (unsigned c = 0; c < 128; ++c)
@@ -1647,10 +1663,12 @@ bool emitRunLoop(const ByteScan &scan) {
     b.SetInsertPoint(init);
     auto *row = b.CreateLoad(b.getInt16Ty(), b.CreateInBoundsGEP(rowTable->getValueType(), rowTable,
                                                                  {b.getInt64(0), st}));
-    auto *rowIndex = layout.empty() ? row : b.CreateAnd(row, b.getInt16(0x7fff));
-    auto *base = b.CreateShl(b.CreateZExt(rowIndex, b.getInt64Ty()), direct ? 8 : 1);
-    auto *at = b.CreateInBoundsGEP(bitTable->getValueType(), bitTable, {b.getInt64(0), base});
-    Value *low = nullptr, *high = nullptr;
+    Value *at = nullptr, *low = nullptr, *high = nullptr;
+    if (!transposed) {
+        auto *rowIndex = layout.empty() ? row : b.CreateAnd(row, b.getInt16(0x7fff));
+        auto *base = b.CreateShl(b.CreateZExt(rowIndex, b.getInt64Ty()), direct ? 8 : 1);
+        at = b.CreateInBoundsGEP(bitTable->getValueType(), bitTable, {b.getInt64(0), base});
+    }
     if (!direct) {
         low = b.CreateLoad(b.getInt64Ty(), at);
         high = b.CreateLoad(b.getInt64Ty(), b.CreateInBoundsGEP(b.getInt64Ty(), at, b.getInt64(1)));
@@ -1662,7 +1680,11 @@ bool emitRunLoop(const ByteScan &scan) {
     cur->addIncoming(scan.cursor, init);
     auto *c = b.CreateFreeze(b.CreateAlignedLoad(b.getInt8Ty(), cur, Align(1)));
     Value *matches;
-    if (direct) {
+    if (transposed) {
+        auto *entry = b.CreateInBoundsGEP(bitTable->getValueType(), bitTable,
+                                          {b.getInt64(0), b.CreateZExt(c, b.getInt64Ty())});
+        matches = b.CreateIsNotNull(b.CreateAnd(row, b.CreateLoad(b.getInt16Ty(), entry)));
+    } else if (direct) {
         auto *entry = b.CreateInBoundsGEP(b.getInt8Ty(), at, b.CreateZExt(c, b.getInt64Ty()));
         matches = b.CreateIsNotNull(b.CreateLoad(b.getInt8Ty(), entry));
     } else {

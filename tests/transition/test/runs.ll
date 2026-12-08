@@ -1,6 +1,6 @@
 ; The late pass receives the read-only transition table from the early pass.
-@rows = private constant [512 x i16] zeroinitializer, !parser.transition.rows !0
-!0 = !{i32 4}
+@rows = private constant [1024 x i16] zeroinitializer, !parser.transition.rows !0
+!0 = !{i32 8}
 define i64 @scan(ptr %start, ptr %end, i32 %seed) {
 entry:
   %empty = icmp eq ptr %start, %end
@@ -8,14 +8,14 @@ entry:
 emptyret:
   ret i64 0
 begin:
-  %first = and i32 %seed, 3
+  %first = and i32 %seed, 7
   br label %head
 head:
   %p = phi ptr [%start, %begin], [%next, %latch]
   %state = phi i32 [%first, %begin], [%after, %latch]
   %byte = load i8, ptr %p
   %idx = shl i32 %state, 7
-  %addr = getelementptr [512 x i16], ptr @rows, i64 0, i32 %idx
+  %addr = getelementptr [1024 x i16], ptr @rows, i64 0, i32 %idx
   %tag = load i16, ptr %addr
   %n = zext i8 %byte to i32
   %base = add i32 %state, 63
@@ -31,7 +31,7 @@ action:
   br i1 %stop, label %out, label %change
 change:
   %sum = add i32 %n, %state
-  %changed = and i32 %sum, 3
+  %changed = and i32 %sum, 7
   br label %latch
 latch:
   %after = phi i32 [%state, %ordinary], [%changed, %change]
