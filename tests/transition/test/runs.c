@@ -15,7 +15,7 @@ int main(void) {
         return 1;
     unsigned char *end = mem + page;
     unsigned cases = 0;
-    for (unsigned state = 0; state < 4; ++state) {
+    for (unsigned state = 0; state < 8; ++state) {
         for (unsigned byte = 0; byte < 256; ++byte) {
             for (unsigned len = 0; len <= 40; ++len) {
                 unsigned char *p = end - len;

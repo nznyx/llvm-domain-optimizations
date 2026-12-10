@@ -16,6 +16,7 @@ sed 's/%size = load i8/%size = load volatile i8/' "$dir/check.ll" > "$tmp/volati
 "$bin/opt" -load-pass-plugin="$plugin" -passes='transition-split,verify' -S "$tmp/volatile.ll" -o "$tmp/unchanged.ll"
 if grep -q 'define internal .*@decode.transition.cold' "$tmp/unchanged.ll"; then exit 1; fi
 "$bin/opt" -load-pass-plugin="$plugin" -passes='transition-runs,verify' -verify-each -S "$dir/test/runs.ll" -o "$tmp/runs.ll"
+grep -Fq '@run.alphabet = private unnamed_addr constant [256 x i16]' "$tmp/runs.ll"
 grep -q '^run.scan:' "$tmp/runs.ll"
 sed 's/@scan(/@ref_scan(/' "$dir/test/runs.ll" > "$tmp/ref.ll"
 "$bin/clang" -O3 "$tmp/runs.ll" "$tmp/ref.ll" "$dir/test/runs.c" -o "$tmp/test-runs"
