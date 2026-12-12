@@ -1,0 +1,18 @@
+{
+  "code_facts": [
+    "Direct entry point is parse (id 6). It constructs a fresh request_parser<empty_body> for each outer-loop iteration and calls put once.",
+    "The outer loop continues only while input remains. Any error, zero bytes consumed, or parser not done returns nullopt immediately; otherwise it adds target length, version, and each parsed field's name and value lengths, then removes the consumed prefix.",
+    "The field loop runs once per field in each successfully parsed request. Parser internals may separately loop while parsing start lines, fields, or chunk extensions.",
+    "put dispatches into parser routines (ids 98\u2013103) and callbacks such as on_request_impl (28), on_field_impl (30), and on_trailer_field_impl (31). Field insertion can search and update the field tree (79\u201391).",
+    "With request_parser and skip(true), body handling is skipped; body and chunk parsing paths are unlikely or unreachable for this call configuration. Response parsing is not the selected parser path."
+  ],
+  "estimates": {
+    "outer_loop": "One iteration for a single valid request; N iterations for N concatenated complete requests. A common malformed, incomplete, or non-request input exits on the first iteration.",
+    "field_loop": "Approximately the number of fields in each successfully parsed request; zero is possible.",
+    "parser_field_work": "Roughly proportional to the number of header fields, with possible tree-search work per insertion."
+  },
+  "uncertainties": [
+    "Exact consumption and completion behavior depends on input contents and Beast parser rules; no runtime input is provided.",
+    "Rare error, exception, trailer, and chunk-related paths cannot be assigned reliable trip counts from source alone."
+  ]
+}

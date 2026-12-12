@@ -26,6 +26,7 @@ target_compile_definitions(ErrorHeuristic PRIVATE
 domain_plugin(ParserHotInline passes/parser-hot-inline/ParserHotInline.cpp)
 domain_plugin(ReaderMarginal passes/reader-marginal/ReaderMarginal.cpp)
 domain_plugin(TransitionSplit passes/transition-split/TransitionSplit.cpp)
+domain_plugin(LLMHotCold passes/llm-hot-cold/Plugin.cpp)
 
 if(BUILD_BEAST_BENCHMARK AND NOT BENCHMARK)
   set(BENCHMARK beast)
@@ -48,6 +49,8 @@ if(BUILD_TESTING)
   add_test(NAME passes COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/run.py"
     --llvm "${LLVM_TOOLS_BINARY_DIR}/.." --plugin $<TARGET_FILE:ErrorHeuristic>
     --out "${PROJECT_BINARY_DIR}/tests" ${INTEGRATION_ARGS})
+  add_test(NAME llm-hot-cold COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/llm_hot_cold.py"
+    "${LLVM_TOOLS_BINARY_DIR}/opt" $<TARGET_FILE:LLMHotCold>)
   add_test(NAME parser-hot-inline COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/hot_inline.py"
     "${LLVM_TOOLS_BINARY_DIR}/opt" $<TARGET_FILE:ParserHotInline>)
   add_test(NAME reader-marginal COMMAND "${LLVM_TOOLS_BINARY_DIR}/opt"
