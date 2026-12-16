@@ -1,0 +1,111 @@
+{
+  "model": "gpt-6.3-astra",
+  "requested": "gpt-6.3-astra",
+  "reasoning_effort": "medium",
+  "seconds": 17.75,
+  "usage": {
+    "completion_tokens": 676,
+    "prompt_tokens": 530,
+    "total_tokens": 1206
+  },
+  "answer": {
+    "entry": 0,
+    "repeated_units": [
+      {
+        "unit": "FIX message",
+        "loop": "do-while",
+        "trip_count_hypothesis": 1,
+        "basis": "A typical input contains one FIX message; concatenated messages are supported.",
+        "callees_per_unit": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "nested_loops": [
+      {
+        "parent": "FIX message",
+        "unit": "checksum digit",
+        "loop": "std::all_of",
+        "trip_count_hypothesis": 3,
+        "trip_count_fact": "Exactly three digits are examined on successful validation.",
+        "callees_per_element": [],
+        "callback": "Inline ASCII digit predicate, no separate function ID",
+        "associated_callees": [
+          7,
+          8
+        ],
+        "early_exit": "First nondigit"
+      },
+      {
+        "parent": "FIX message",
+        "unit": "checksummed byte",
+        "loop": "calculate_check_sum internal traversal",
+        "trip_count_hypothesis": 150,
+        "associated_callees": [
+          2
+        ],
+        "callees_per_element": [],
+        "basis": "Representative FIX message payload length; implementation unavailable."
+      },
+      {
+        "parent": "FIX message",
+        "unit": "FIX field",
+        "loop": "range-based for",
+        "trip_count_hypothesis": 20,
+        "callees_per_element": [],
+        "associated_callees": [
+          3,
+          4
+        ],
+        "basis": "Typical FIX messages contain tens of fields.",
+        "operation": "Accumulate field tag and value length."
+      }
+    ],
+    "invocation_groups": {
+      "per_input": [
+        0
+      ],
+      "per_message_likely": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "per_message_algorithm_helpers_likely": [
+        7,
+        8
+      ],
+      "per_field_identifiable_ids": [],
+      "per_digit_identifiable_ids": [],
+      "per_byte_identifiable_ids": []
+    },
+    "execution_facts": [
+      "One optional trailing newline is removed.",
+      "The outer loop attempts at least one iteration, including for empty input.",
+      "Validation failures immediately return nullopt.",
+      "Checksum validation precedes field accumulation.",
+      "Successful iterations consume one message."
+    ],
+    "uncertain_inferences": [
+      "init likely implements message_reader construction.",
+      "begin and end likely support range initialization rather than per-field calls.",
+      "The two __find_if entries likely implement standard-library predicate traversal; their exact mapping and invocation counts cannot be established.",
+      "Internal library loops and inlined iterator operations are not explicitly represented in the call graph."
+    ],
+    "rare_paths": [
+      "Multiple concatenated messages",
+      "Malformed or incomplete message",
+      "Invalid checksum format or checksum mismatch"
+    ],
+    "unreachable_function_ids": []
+  }
+}

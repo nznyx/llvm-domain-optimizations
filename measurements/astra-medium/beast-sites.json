@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6.3-astra",
+  "requested": "gpt-6.3-astra",
+  "reasoning_effort": "medium",
+  "seconds": 5.31,
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 483,
+    "total_tokens": 590
+  },
+  "answer": {
+    "sites": [
+      10,
+      8,
+      5
+    ],
+    "reason": "Site 10 runs once per header field, making it the highest-priority repeated callback. Site 8 runs once per request, and skip(true) makes site 5 the expected completion path after headers. The fixed request_parser<empty_body> type suggests consistently matching targets, justifying the comparisons. Body and trailer callbacks are bypassed."
+  }
+}

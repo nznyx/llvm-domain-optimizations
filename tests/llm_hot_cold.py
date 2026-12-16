@@ -94,3 +94,30 @@ with tempfile.TemporaryDirectory() as tmp:
     for invalid in [{"0": -1}, {"0": 10001}, {"1": 123}]:
         plan.write_text(json.dumps({"counts": {}, "true": invalid}))
         assert apply_profile(source).returncode != 0
+
+# A statically known loop must not be multiplied by LLVM's default trip estimate.
+loop_ir = """
+declare void @visit()
+define void @walk() {
+entry:
+  br label %body
+body:
+  %i = phi i32 [0, %entry], [%next, %body]
+  call void @visit()
+  %next = add nuw i32 %i, 1
+  %again = icmp ult i32 %next, 7
+  br i1 %again, label %body, label %exit
+exit:
+  ret void
+}
+"""
+rates = json.loads(subprocess.check_output(
+    [opt, "-load-pass-plugin=" + plugin, "-passes=llm-static-call-rates", "-disable-output", "-"],
+    text=True, input=loop_ir))
+assert len(rates) == 1 and rates[0]["depth"] == 1 and rates[0]["callee"] == "visit"
+assert abs(rates[0]["rate"] - 7) < 0.001, rates
+
+sys.path.insert(0, str(agent.parents[2] / "measurements/protocol-static"))
+from hybrid import propagate
+assert propagate({0: {1: 2, 2: 1}, 1: {2: 3}}, {0: 100}) == {"0": 100, "1": 200, "2": 700}
+assert propagate({0: {1: 2}, 1: {0: 3}}, {0: 100}) == {"0": 100, "1": 200}

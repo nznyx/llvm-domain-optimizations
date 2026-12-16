@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6.2-sol",
+  "requested": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "seconds": 14.25,
+  "usage": {
+    "completion_tokens": 658,
+    "prompt_tokens": 530,
+    "total_tokens": 1188
+  },
+  "answer": {
+    "facts": {
+      "outer_unit": "One FIX message per do-while iteration. Valid messages are consumed in order; the first rejection returns nullopt.",
+      "calls_per_outer_unit": [
+        {
+          "ids": [
+            6
+          ],
+          "when": "After the size and prefix checks, during reader construction."
+        },
+        {
+          "ids": [
+            1
+          ],
+          "when": "Once after the reader reports a complete, valid message."
+        },
+        {
+          "ids": [
+            7,
+            8
+          ],
+          "when": "Likely helpers for the digit check; the source does not establish whether both run."
+        },
+        {
+          "ids": [
+            2
+          ],
+          "when": "Once after the trailer size, tag, and digit checks pass."
+        },
+        {
+          "ids": [
+            3,
+            4
+          ],
+          "when": "Once each to set up the range-for after checksum validation."
+        },
+        {
+          "ids": [
+            5
+          ],
+          "when": "Once after field iteration to advance the input."
+        }
+      ],
+      "paths": [
+        "The digit check is skipped if the trailer length is not 3 or the preceding bytes are not '10='.",
+        "A nondigit short-circuits the digit check; checksum calculation and field iteration are then unreachable for that message.",
+        "Empty input still enters the do-while once and fails the size check."
+      ]
+    },
+    "hypotheses": {
+      "outer_iterations": 1,
+      "nested_loops": [
+        {
+          "unit": "trailer character",
+          "trip_count": 3,
+          "callee_ids_per_element": [],
+          "detail": "The unlisted digit predicate runs once per tested character. IDs 7 and 8 are likely traversal helpers, not per-character callbacks."
+        },
+        {
+          "unit": "byte covered by checksum",
+          "trip_count": 100,
+          "enclosing_callee_id": 2,
+          "callee_ids_per_element": [],
+          "detail": "Assumes a bytewise sum over a representative short FIX message; the implementation is not shown."
+        },
+        {
+          "unit": "field yielded by the reader",
+          "trip_count": 12,
+          "callee_ids_per_element": [],
+          "detail": "Field accessors and iterator operations have no listed IDs."
+        }
+      ],
+      "unknown": "No specific internal loop in init (6) can be inferred from the source and call list. Rejection-path frequency depends on the input."
+    }
+  }
+}

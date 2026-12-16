@@ -1,3 +1,6 @@
+#include "llvm/Analysis/BlockFrequencyInfo.h"
+#include "llvm/Analysis/LoopInfo.h"
+#include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/ProfileData/ProfileCommon.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/MDBuilder.h"
@@ -9,6 +12,52 @@
 using namespace llvm;
 
 namespace {
+// Export direct call rates before applying any synthetic profile. Block
+// frequencies already include loop backedges and LLVM branch probabilities.
+struct StaticCallRates : PassInfoMixin<StaticCallRates> {
+    PreservedAnalyses run(Module &module, ModuleAnalysisManager &am) {
+        auto &fam = am.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
+        json::Array edges;
+        for (auto &fn : module) {
+            if (fn.isDeclaration())
+                continue;
+            auto &freq = fam.getResult<BlockFrequencyAnalysis>(fn);
+            auto &loops = fam.getResult<LoopAnalysis>(fn);
+            auto &se = fam.getResult<ScalarEvolutionAnalysis>(fn);
+            for (auto &bb : fn) {
+                for (auto &inst : bb) {
+                    auto *call = dyn_cast<CallBase>(&inst);
+                    if (!call)
+                        continue;
+                    auto *target = dyn_cast<Function>(
+                        call->getCalledOperand()->stripPointerCastsAndAliases());
+                    if (!target || target->isIntrinsic())
+                        continue;
+                    double rate = double(freq.getBlockFreq(&bb).getFrequency()) /
+                                  freq.getEntryFreq().getFrequency();
+                    unsigned depth = 0;
+                    for (auto *loop = loops.getLoopFor(&bb); loop; loop = loop->getParentLoop()) {
+                        ++depth;
+                        auto trips = se.getSmallConstantTripCount(loop);
+                        auto *pre = loop->getLoopPreheader();
+                        if (!trips || !pre)
+                            continue;
+                        auto headerFreq = freq.getBlockFreq(loop->getHeader()).getFrequency();
+                        if (headerFreq)
+                            rate *= double(trips) * freq.getBlockFreq(pre).getFrequency() / headerFreq;
+                    }
+                    edges.push_back(json::Object{{"caller", fn.getName()},
+                                                 {"callee", target->getName()},
+                                                 {"local", target->hasLocalLinkage()},
+                                                 {"depth", depth}, {"rate", rate}});
+                }
+            }
+        }
+        outs() << json::Value(std::move(edges)) << "\n";
+        return PreservedAnalyses::all();
+    }
+};
+
 // Separate opt-in mode: attach predictions before the main inliner.
 struct SyntheticProfilePass : PassInfoMixin<SyntheticProfilePass> {
     PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
@@ -153,6 +202,10 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
     return {LLVM_PLUGIN_API_VERSION, "LLMHotCold", "1", [](PassBuilder &builder) {
         builder.registerPipelineParsingCallback([](StringRef name, ModulePassManager &pm,
                                                     ArrayRef<PassBuilder::PipelineElement>) {
+            if (name == "llm-static-call-rates") {
+                pm.addPass(StaticCallRates());
+                return true;
+            }
             if (name == "llm-synthetic-profile") {
                 pm.addPass(SyntheticProfilePass());
                 return true;

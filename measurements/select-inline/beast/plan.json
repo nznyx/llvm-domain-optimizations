@@ -1,0 +1,13 @@
+{
+  "digest": "a9c1a3a2d3b61e9b65f3db20772809916d44055b36fb0ef136d5986804bfbffb",
+  "luna": {
+    "benchmark.cpp": [
+      1
+    ]
+  },
+  "usage": {
+    "completion_tokens": 355,
+    "prompt_tokens": 1909,
+    "total_tokens": 2264
+  }
+}

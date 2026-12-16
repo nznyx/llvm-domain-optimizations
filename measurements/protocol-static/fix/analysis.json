@@ -1,0 +1,85 @@
+{
+  "facts": {
+    "rows": [
+      [
+        0,
+        "parse",
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      [
+        1,
+        "check_sum",
+        []
+      ],
+      [
+        2,
+        "calculate_check_sum",
+        []
+      ],
+      [
+        3,
+        "begin",
+        []
+      ],
+      [
+        4,
+        "end",
+        []
+      ],
+      [
+        5,
+        "message_end",
+        []
+      ],
+      [
+        6,
+        "init",
+        []
+      ],
+      [
+        7,
+        "__find_if",
+        []
+      ],
+      [
+        8,
+        "__find_if",
+        []
+      ]
+    ],
+    "repeated_units": "The do-while processes FIX messages until input is empty. Within each valid message, the range-for processes its fields. These loops are sequential within each message, not nested inside one another.",
+    "callbacks": "std::all_of invokes its lambda once per trailer character examined; the lambda is not listed as a function ID.",
+    "per_message_calls": "IDs 1 and 2 are called once on the successful validation path. ID 5 is called once after field processing. IDs 3 and 4 are associated with message iteration. IDs 6-8 are indirect/library implementation callees; their exact invocation counts and call sites cannot be established from this source alone.",
+    "per_field_calls": "The loop reads field.tag() and field.value().size(); no listed function ID is explicitly attributable to each field element.",
+    "unreachable_or_rare": "The early returns are reachable for empty or malformed input. Checksum failure is reachable but depends on message contents. The success path requires complete, valid FIX messages with a matching three-digit checksum."
+  },
+  "trip_count_hypotheses": [
+    {
+      "loop": "do-while over messages",
+      "estimate": 1,
+      "unit": "messages per parse call",
+      "note": "Hypothesis; input may contain multiple concatenated messages. The body executes at least once, even for empty input."
+    },
+    {
+      "loop": "std::all_of over trailer characters",
+      "estimate": 3,
+      "unit": "characters per successful message",
+      "note": "Hypothesis for a three-digit checksum; short-circuiting can stop earlier on a non-digit."
+    },
+    {
+      "loop": "message field range-for",
+      "estimate": 20,
+      "unit": "fields per successful message",
+      "note": "Hypothesis; actual count depends on message contents."
+    }
+  ]
+}

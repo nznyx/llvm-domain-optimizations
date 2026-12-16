@@ -24,6 +24,10 @@ target_compile_options(ErrorHeuristic PRIVATE -Wall -Wextra)
 target_compile_definitions(ErrorHeuristic PRIVATE
   ERROR_NAMES=$<BOOL:${ERROR_NAMES}> BEAST_ERRORS=$<BOOL:${BEAST_ERRORS}>)
 domain_plugin(ParserHotInline passes/parser-hot-inline/ParserHotInline.cpp)
+domain_plugin(ParserSelectInline passes/parser-select-inline/Plugin.cpp)
+domain_plugin(GuardedCallback passes/guarded-callback/Plugin.cpp)
+domain_plugin(StateSpecialize passes/state-specialize/Plugin.cpp)
+domain_plugin(StateChain passes/state-chain/Plugin.cpp)
 domain_plugin(ReaderMarginal passes/reader-marginal/ReaderMarginal.cpp)
 domain_plugin(TransitionSplit passes/transition-split/TransitionSplit.cpp)
 domain_plugin(LLMHotCold passes/llm-hot-cold/Plugin.cpp)
@@ -51,6 +55,14 @@ if(BUILD_TESTING)
     --out "${PROJECT_BINARY_DIR}/tests" ${INTEGRATION_ARGS})
   add_test(NAME llm-hot-cold COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/llm_hot_cold.py"
     "${LLVM_TOOLS_BINARY_DIR}/opt" $<TARGET_FILE:LLMHotCold>)
+  add_test(NAME state-chain COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/state_chain.py"
+    "${LLVM_TOOLS_BINARY_DIR}/opt" $<TARGET_FILE:StateChain>)
+  add_test(NAME state-specialize COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/state_specialize.py"
+    "${LLVM_TOOLS_BINARY_DIR}/opt" $<TARGET_FILE:StateSpecialize>)
+  add_test(NAME guarded-callback COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/guarded_callback.py"
+    "${LLVM_TOOLS_BINARY_DIR}/opt" $<TARGET_FILE:GuardedCallback>)
+  add_test(NAME parser-select-inline COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/select_inline.py"
+    "${LLVM_TOOLS_BINARY_DIR}/opt" $<TARGET_FILE:ParserSelectInline>)
   add_test(NAME parser-hot-inline COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/hot_inline.py"
     "${LLVM_TOOLS_BINARY_DIR}/opt" $<TARGET_FILE:ParserHotInline>)
   add_test(NAME reader-marginal COMMAND "${LLVM_TOOLS_BINARY_DIR}/opt"

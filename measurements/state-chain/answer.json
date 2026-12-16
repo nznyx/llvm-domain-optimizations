@@ -1,0 +1,17 @@
+{
+  "plan": {
+    "hpack": {
+      "case": 4,
+      "why": "OPCODE sends indexed representations and indexed-name literals to READ_INDEX; these are common header forms."
+    },
+    "qpack": {
+      "case": 4,
+      "why": "OPCODE sends indexed representations and indexed-name literals to READ_INDEX, typically the common header forms."
+    }
+  },
+  "usage": {
+    "completion_tokens": 331,
+    "prompt_tokens": 8427,
+    "total_tokens": 8758
+  }
+}

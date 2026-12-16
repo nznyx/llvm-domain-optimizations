@@ -1,0 +1,25 @@
+{
+  "keep": {
+    "fix": [
+      "benchmark.cpp"
+    ],
+    "itch": [
+      "itch_handler.cpp"
+    ],
+    "hpack": [
+      "nghttp2_buf.c"
+    ],
+    "qpack": [
+      "nghttp3_ksl.c",
+      "qpack_decode.cc"
+    ],
+    "beast": [
+      "benchmark.cpp"
+    ]
+  },
+  "usage": {
+    "completion_tokens": 453,
+    "prompt_tokens": 2876,
+    "total_tokens": 3329
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "control": [
+    "",
+    "7edc8c0e61aa7eb9fabb213dc98f77445b0e8955e9cbda97ea658ffc33e10077",
+    30250
+  ],
+  "weighted": [
+    "state-specialize case 2",
+    "f7cc02fdce2b0dd9f585b0a4e069c9f69558876df218db71eeebde4edcf5e6b4",
+    30298
+  ],
+  "heuristic": [
+    "state-chain case 9 paths 3 guard 0",
+    "42052806a990ca2949e64c84e3f58211759444e074ef18251b20ccbb5ac3be78",
+    30138
+  ],
+  "luna": [
+    "state-chain case 4 paths 1 guard 1",
+    "40e423697dc7f3160f3c77910d014a30b9045207d0aa0a87e1f15f9aaf5da7bc",
+    30042
+  ]
+}

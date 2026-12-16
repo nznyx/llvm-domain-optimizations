@@ -1,0 +1,221 @@
+{
+  "model": "gpt-6.2-sol",
+  "requested": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "seconds": 25.04,
+  "usage": {
+    "completion_tokens": 1162,
+    "prompt_tokens": 1418,
+    "total_tokens": 2580
+  },
+  "answer": {
+    "code_facts": {
+      "outer_unit": "One parser attempt per remaining input prefix. A successful attempt consumes one HTTP request header and adds the target length, numeric version, and stored field-name and field-value lengths. An error, zero consumption, or an incomplete parse returns nullopt. Empty input returns 0.",
+      "body_handling": "skip(true) completes the message at the end of the header; it does not consume body bytes. Any remaining bytes are offered to a new parser as another request."
+    },
+    "invocation_groups": {
+      "per_outer_attempt": {
+        "entry": 6,
+        "direct_callees": [
+          7,
+          8
+        ],
+        "normal_complete_header_path": [
+          98,
+          104,
+          57,
+          78,
+          105,
+          99,
+          106,
+          100
+        ],
+        "request_line_callback": {
+          "entry": 28,
+          "downstream": [
+            56,
+            58,
+            59,
+            66
+          ],
+          "note": "The method-setting branches are alternatives."
+        },
+        "completion_callbacks": [
+          32,
+          37
+        ],
+        "destructor_edge": [
+          8,
+          26
+        ]
+      },
+      "per_wire_header_field": {
+        "parse_and_classify": [
+          107,
+          57,
+          109,
+          110,
+          95,
+          111
+        ],
+        "field_specific_processing": [
+          108,
+          96,
+          112,
+          113
+        ],
+        "field_callback_and_storage": [
+          30,
+          79,
+          80,
+          57,
+          82,
+          83,
+          39,
+          81,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91
+        ],
+        "note": "The field-processing and insertion IDs are path-dependent candidates, not a mandatory call sequence. Callback dispatch is inferred from parser semantics, not an explicit graph edge."
+      },
+      "per_stored_header_field": {
+        "location": 6,
+        "listed_callee_ids": [],
+        "work": "Add the lengths of the stored field name and value."
+      }
+    },
+    "trip_count_hypotheses": [
+      {
+        "loop": "Outer request-attempt loop",
+        "count": 1,
+        "unit": "attempts per input"
+      },
+      {
+        "loop": "Internal header-field parse loop",
+        "count": 10,
+        "unit": "fields per complete request header",
+        "related_ids": [
+          99,
+          106
+        ],
+        "note": "Excludes the terminating blank line."
+      },
+      {
+        "loop": "Explicit stored-field loop",
+        "count": 10,
+        "unit": "fields per successful attempt",
+        "related_ids": [
+          6
+        ]
+      },
+      {
+        "loop": "Request-line token scans, inferred",
+        "count": 3,
+        "unit": "method characters per request",
+        "related_ids": [
+          104
+        ]
+      },
+      {
+        "loop": "Request-target scan, inferred",
+        "count": 20,
+        "unit": "target characters per request",
+        "related_ids": [
+          104
+        ]
+      },
+      {
+        "loop": "Field-name scan, inferred",
+        "count": 12,
+        "unit": "name characters per field",
+        "related_ids": [
+          107
+        ]
+      },
+      {
+        "loop": "Field-value scan, inferred",
+        "count": 25,
+        "unit": "value characters per field",
+        "related_ids": [
+          109
+        ]
+      },
+      {
+        "loop": "Field insertion tree search, inferred",
+        "count": 3,
+        "unit": "nodes visited per insertion",
+        "related_ids": [
+          81,
+          85
+        ]
+      },
+      {
+        "loop": "Field storage cleanup, inferred",
+        "count": 10,
+        "unit": "elements released per successful attempt",
+        "related_ids": [
+          26
+        ]
+      },
+      {
+        "loop": "Conditional header-list validation, inferred",
+        "count": 2,
+        "unit": "tokens per applicable list-valued field",
+        "related_ids": [
+          108,
+          112,
+          113
+        ]
+      },
+      {
+        "loop": "Body, chunk, and trailer processing",
+        "count": 0,
+        "unit": "iterations per attempt with skip enabled",
+        "related_ids": [
+          101,
+          102,
+          103,
+          114,
+          31,
+          33,
+          34,
+          35,
+          36
+        ]
+      }
+    ],
+    "unreachable_or_rare": {
+      "inactive_by_configuration": {
+        "response_callback": [
+          29
+        ],
+        "body_chunk_and_trailer_edges": [
+          31,
+          33,
+          34,
+          35,
+          36,
+          101,
+          102,
+          103,
+          114,
+          115
+        ]
+      },
+      "exceptional_not_steady_state": [
+        2,
+        40,
+        41,
+        67,
+        68
+      ],
+      "early_exit": "Malformed or incomplete input may stop field parsing partway through and bypass the stored-field loop. Ordinary parse errors return nullopt without formatting an error message."
+    }
+  }
+}

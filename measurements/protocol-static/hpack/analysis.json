@@ -1,0 +1,68 @@
+{
+  "code_facts": {
+    "repeated_units": [
+      {
+        "loop": "while (!input.empty())",
+        "unit": "one length-prefixed wire block",
+        "trip_count": "one per complete block; may stop early on invalid input"
+      },
+      {
+        "loop": "for (unsigned char c : input.substr(0, 4))",
+        "unit": "length-prefix byte",
+        "trip_count": "exactly 4 when reached"
+      },
+      {
+        "loop": "while (true)",
+        "unit": "one inflater call",
+        "trip_count": "continues until FINAL, error, or no-progress failure"
+      }
+    ],
+    "per_parse": [
+      31,
+      33
+    ],
+    "per_wire_block": [
+      30
+    ],
+    "per_inflater_iteration_direct": [
+      24
+    ],
+    "per_inflater_iteration_reachable_transitively": [
+      25,
+      26,
+      10,
+      12,
+      27,
+      28,
+      29,
+      40,
+      55,
+      56,
+      57,
+      63,
+      102,
+      114,
+      118,
+      50,
+      51,
+      0,
+      105,
+      106,
+      117
+    ],
+    "callbacks": "No user callback. The unique_ptr deleter invokes 33 indirectly on scope exit.",
+    "rare_or_unreachable_paths": [
+      "Allocation-failure exceptions: 31 reports failure, or 24 returns NGHTTP2_ERR_NOMEM.",
+      "Malformed/truncated input returns nullopt at several checks.",
+      "The no-progress guard returns nullopt when an iteration consumes nothing and emits nothing."
+    ]
+  },
+  "hypotheses": {
+    "typical_trip_counts": {
+      "length-prefixed blocks per parse": 1,
+      "prefix bytes per block": 4,
+      "inflater iterations per block": 2
+    },
+    "uncertainty": "Block and inflater counts depend on input and HPACK representation; these are illustrative point estimates, not measured behavior."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.3-astra",
+  "requested": "gpt-6.3-astra",
+  "reasoning_effort": "medium",
+  "seconds": 10.12,
+  "usage": {
+    "completion_tokens": 199,
+    "prompt_tokens": 2422,
+    "total_tokens": 2621
+  },
+  "answer": {
+    "counts": {
+      "0": 1000,
+      "1": 1000,
+      "2": 1000,
+      "3": 1000,
+      "4": 1000,
+      "5": 1000,
+      "6": 1000,
+      "7": 20000,
+      "8": 20000
+    },
+    "true": {
+      "9": 0,
+      "14": 5,
+      "15": 5,
+      "16": 5,
+      "20": 476,
+      "29": 67
+    }
+  }
+}

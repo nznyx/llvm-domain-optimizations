@@ -1,0 +1,37 @@
+{
+  "control": [
+    "",
+    "50c3f9e2063bacc691e864479aedf5696c20a5c9578252cc4b47bf3fda2c3547",
+    38090
+  ],
+  "auto": [
+    "state-specialize case 0",
+    "d0f052c2594b94e958abd588907d382a11a40e3932ed87834436183284e37eef",
+    38234
+  ],
+  "numeric": [
+    "state-specialize case 2",
+    "19190da677b352130f621754c97e7ae7116e365bbab43454fd3a4aa8a3a02ba0",
+    38058
+  ],
+  "named": [
+    "state-specialize case 0",
+    "d0f052c2594b94e958abd588907d382a11a40e3932ed87834436183284e37eef",
+    38234
+  ],
+  "weighted": [
+    "state-specialize case 0",
+    "d0f052c2594b94e958abd588907d382a11a40e3932ed87834436183284e37eef",
+    38234
+  ],
+  "combined": [
+    "",
+    "df3745c21c1b5c97c716909c79151ee62cffaff853249547a412d7bf0c714ecc",
+    59216
+  ],
+  "combined_state": [
+    "state-specialize case 0",
+    "29b8ec561917ff7e0d413ed1eea0230f5a34b480eb04f5151afe4d1972489c58",
+    62816
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "control": [
+    "",
+    "a545d26db4680d106ac4dcee010228b409a49f2b4dec9340d840f08b6a03621a",
+    66972
+  ],
+  "auto": [
+    "state-specialize case 0",
+    "c11209d8eee1a72a2f4aa08222a23c3877480ca95302972ef4e72c5185486178",
+    66188
+  ],
+  "numeric": [
+    "state-specialize case 4",
+    "dc138c217121aa48b530d44a2a2d2f3bf42d968b9c9d6d5d5b4b474a0c8fb67a",
+    66540
+  ],
+  "named": [
+    "state-specialize case 3",
+    "b0e7d31134c153c8f6099e2727e5fc480bd653e1c69f05ed7483310fbb36a688",
+    66476
+  ],
+  "weighted": [
+    "state-specialize case 3",
+    "898de5a42f52dc2fc090ee679d4761e11adbaa01232f429c338fe457d071e0b5",
+    67116
+  ]
+}

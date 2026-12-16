@@ -1,0 +1,33 @@
+{
+  "choices": {
+    "benchmark.cpp": {
+      "static": [
+        1
+      ],
+      "luna": [
+        1
+      ],
+      "random": [
+        26
+      ]
+    }
+  },
+  "text": {
+    "base": [
+      "b0c57e5a19776cf4b165b9745926949c8d1a494e2943e12c00741756209a4f56",
+      38278
+    ],
+    "static": [
+      "b495ac61e9a74c7f5e674cf8361ec1adc07f65de7202f20df5ed59ae3c9147f5",
+      38518
+    ],
+    "luna": [
+      "b495ac61e9a74c7f5e674cf8361ec1adc07f65de7202f20df5ed59ae3c9147f5",
+      38518
+    ],
+    "random": [
+      "7598241029b4b2e2e3328c6fc5e60358851af69e772051b05d8a863a057bcca1",
+      38262
+    ]
+  }
+}

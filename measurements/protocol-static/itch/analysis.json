@@ -1,0 +1,37 @@
+{
+  "facts": {
+    "repeated_units": "parse loops over length-prefixed messages; each valid message invokes Feed::ProcessMessage once.",
+    "nested_loops": "No nested loops are visible in the supplied source or call graph.",
+    "per_message_calls": "ProcessMessage dispatches to one message-specific Process* function for the message type; the handler then invokes the matching onMessage override and consume. These handler calls are not listed as IDs.",
+    "unreachable_or_rare": "ProcessUnknownMessage (ID 24) is not reachable through the visible Feed handler: UnknownMessage returns false directly. Error returns from parse are early exits."
+  },
+  "trip_count_hypotheses": [
+    {
+      "loop": "parse message loop",
+      "estimate": "input length divided by average framed-message size",
+      "numeric_point_estimate": 100,
+      "unit": "iterations per input",
+      "note": "Hypothetical example for an input around a few kilobytes; actual count depends on input size and message framing."
+    }
+  ],
+  "call_groups": {
+    "per_outer_unit": [
+      "Feed construction; exact constructor behavior is not visible."
+    ],
+    "per_inner_element": [
+      "For each valid framed message: ID 2 ProcessMessage, then exactly one applicable ID 3-23 Process* function, followed by the corresponding handler override and consume."
+    ]
+  },
+  "element_callees": {
+    "valid_known_message": [
+      2,
+      "one of 3-23"
+    ],
+    "unknown_message": [
+      2,
+      24
+    ],
+    "failure_or_invalid_frame": "May stop before dispatch; no further per-message calls."
+  },
+  "uncertainty": "The implementation and internal loops of Process and its callees are not shown. IDs 0, 1, 26, and 27 describe other call-graph paths, not evidenced as calls from parse."
+}

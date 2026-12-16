@@ -2,7 +2,7 @@
 set -euo pipefail
 usage() {
   echo 'Usage: bench/run [--errors] BENCHMARK {train|a|b|FILE} {O2|O3|PGO} [PASS,...]' >&2
-  echo 'Passes: error, parser-hot-inline, transition-split, reader-marginal' >&2
+  echo 'Passes: error, parser-hot-inline, parser-select-inline, transition-split, reader-marginal' >&2
   exit 2
 }
 input_mode=()

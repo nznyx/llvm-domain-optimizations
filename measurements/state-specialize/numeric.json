@@ -1,0 +1,29 @@
+{
+  "plan": {
+    "beast": {
+      "case": 2,
+      "percent": 33,
+      "why": "Each request starts at nothing_yet, then falls through start_line to fields; skip(true) usually completes parsing at the header."
+    },
+    "hpack": {
+      "case": 2,
+      "percent": 30,
+      "why": "The opcode dispatch is revisited for each header representation; common indexed and literal encodings then pass through additional states."
+    },
+    "qpack": {
+      "case": 4,
+      "percent": 60,
+      "why": "After the per-block required-count and base setup, the opcode dispatch is visited once for each decoded field."
+    },
+    "itch": {
+      "case": 65,
+      "percent": 30,
+      "why": "Add Order messages are common in Nasdaq ITCH feeds and typically make up a large share of message dispatches."
+    }
+  },
+  "usage": {
+    "completion_tokens": 856,
+    "prompt_tokens": 7097,
+    "total_tokens": 7953
+  }
+}

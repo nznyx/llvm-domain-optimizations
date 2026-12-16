@@ -1,0 +1,33 @@
+{
+  "choices": {
+    "itch_handler.cpp": {
+      "static": [
+        0
+      ],
+      "luna": [
+        0
+      ],
+      "random": [
+        6
+      ]
+    }
+  },
+  "text": {
+    "base": [
+      "4493ae382b5700141579718621571f5836f14888222ef08eb7fc686c438fd9e1",
+      16427
+    ],
+    "static": [
+      "4819bb5d5828c975a1f402fbd4ce732426ddb1f231c9801891df4f0770bfb367",
+      17243
+    ],
+    "luna": [
+      "4819bb5d5828c975a1f402fbd4ce732426ddb1f231c9801891df4f0770bfb367",
+      17243
+    ],
+    "random": [
+      "be82048708cc6a5691278b57808352732d2d5938e0e338aa147e1fca67e7faa5",
+      16635
+    ]
+  }
+}

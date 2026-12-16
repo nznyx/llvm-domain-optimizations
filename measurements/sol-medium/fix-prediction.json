@@ -1,0 +1,29 @@
+{
+  "model": "gpt-6.2-sol",
+  "requested": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "seconds": 18.21,
+  "usage": {
+    "completion_tokens": 858,
+    "prompt_tokens": 2359,
+    "total_tokens": 3217
+  },
+  "answer": {
+    "counts": {
+      "0": 1000,
+      "1": 1000,
+      "2": 1000,
+      "3": 1000,
+      "4": 1000,
+      "5": 1000,
+      "6": 1000,
+      "7": 12000,
+      "8": 1000
+    },
+    "true": {
+      "9": 0,
+      "21": 10000,
+      "29": 100
+    }
+  }
+}

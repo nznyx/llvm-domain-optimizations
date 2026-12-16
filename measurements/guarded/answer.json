@@ -1,0 +1,13 @@
+{
+  "sites": [
+    10,
+    8,
+    4
+  ],
+  "reason": "Each successful request parses its start line and completes its header; field parsing can recur for every header field, making site 10 the strongest repeated-work target.",
+  "usage": {
+    "completion_tokens": 565,
+    "prompt_tokens": 483,
+    "total_tokens": 1048
+  }
+}

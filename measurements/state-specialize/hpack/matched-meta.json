@@ -1,0 +1,22 @@
+{
+  "control": [
+    "",
+    "7edc8c0e61aa7eb9fabb213dc98f77445b0e8955e9cbda97ea658ffc33e10077",
+    30250
+  ],
+  "auto-weight": [
+    "state-specialize case 0",
+    "03402e6b297e05d56dedbd0f4b104490940a5ba7f2cff590100146b6e204ffad",
+    30282
+  ],
+  "weighted": [
+    "state-specialize case 2",
+    "f7cc02fdce2b0dd9f585b0a4e069c9f69558876df218db71eeebde4edcf5e6b4",
+    30298
+  ],
+  "neutral": [
+    "state-specialize case 2",
+    "a4084c607b011456c2d007acc180222a30dacc3e7f4ed6b2884cc3c6ebab3d61",
+    30362
+  ]
+}

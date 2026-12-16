@@ -1,0 +1,130 @@
+{
+  "choices": {
+    "nghttp3_qpack.c": {
+      "static": [
+        24
+      ],
+      "luna": [
+        43
+      ],
+      "random": [
+        26
+      ]
+    },
+    "nghttp3_qpack_huffman.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_qpack_huffman_data.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_mem.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_buf.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_rcbuf.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_ringbuf.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_map.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_ksl.c": {
+      "static": [
+        2
+      ],
+      "luna": [
+        2
+      ],
+      "random": [
+        4
+      ]
+    },
+    "nghttp3_pq.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_opl.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_balloc.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_objalloc.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_str.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_conv.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_unreachable.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp3_err.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "qpack_decode.cc": {
+      "static": [
+        14
+      ],
+      "luna": [
+        3
+      ],
+      "random": [
+        17
+      ]
+    }
+  },
+  "text": {
+    "base": [
+      "82cece95256bfcaf463e9304201bdf9e2156eb6f5809f91c6567aaf997c896ae",
+      67244
+    ],
+    "static": [
+      "c20476750ffe0059fc1bfe8e8675e8f8cfdeabb766ef52ab7db775636a6d568e",
+      67868
+    ],
+    "luna": [
+      "822f2b30cc40d3811ca0415127c2ac101bccc14c2522453eac9f2251df7dda73",
+      67852
+    ],
+    "random": [
+      "f2b905711dd64537d643556e8d5236e293729a8f3345a3033c3ff0deb1fddbff",
+      68620
+    ]
+  }
+}

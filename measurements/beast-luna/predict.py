@@ -10,6 +10,7 @@ here = Path(__file__).resolve().parent
 root = here.parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("out", type=Path)
+parser.add_argument("--benchmark", choices=["beast", "fix", "itch", "hpack", "qpack"], default="beast")
 parser.add_argument("--loops", action="store_true")
 parser.add_argument("--model", default="gpt-6-luna")
 parser.add_argument("--base-url", default="http://127.0.0.1:18080/v1")
@@ -37,8 +38,11 @@ def ask(stage, prompt, data):
     return answer
 
 
-source = (root / "bench/beast/benchmark.cpp").read_text()
-graph = json.loads(json.loads((here / "code-only/request.json").read_text())["messages"][1]["content"])
+source = (root / "bench" / args.benchmark / "benchmark.cpp").read_text()
+if args.benchmark == "beast":
+    graph = json.loads(json.loads((here / "code-only/request.json").read_text())["messages"][1]["content"])
+else:
+    graph = json.loads((root / "build/protocol-static" / args.benchmark / "graph.json").read_text())
 loop_prompt = """For EACH nested loop infer a numeric representative trip count from code semantics
 and general knowledge alone. Give a point estimate even if uncertain, label it as a hypothesis.
 Group functions by invocation per outer unit vs per inner element (including indirect callbacks).

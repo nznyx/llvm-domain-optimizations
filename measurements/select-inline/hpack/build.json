@@ -1,0 +1,69 @@
+{
+  "choices": {
+    "nghttp2_hd.c": {
+      "static": [
+        3
+      ],
+      "luna": [
+        5
+      ],
+      "random": [
+        6
+      ]
+    },
+    "nghttp2_hd_huffman.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp2_hd_huffman_data.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp2_buf.c": {
+      "static": [
+        0
+      ],
+      "luna": [
+        0
+      ],
+      "random": [
+        4
+      ]
+    },
+    "nghttp2_helper.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp2_mem.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    },
+    "nghttp2_rcbuf.c": {
+      "static": [],
+      "luna": [],
+      "random": []
+    }
+  },
+  "text": {
+    "base": [
+      "1217b90c4bc4b24dacd8930513f078bfc0a3a4fdc38d6ae035e685242984a86c",
+      30666
+    ],
+    "static": [
+      "9c89a58dba6ff1ee74e1b5bca205a0ecee9e4917fa40a88f01846f273ab9fd1a",
+      31226
+    ],
+    "luna": [
+      "685023788f715f4cec88edcabae89739dbb8d7553ad8503c9a563b7c8a9c4ee0",
+      31642
+    ],
+    "random": [
+      "cb5f23528ac428e025a8e3b48979ee7255d5ee964918b9b954063ebdf3726633",
+      31162
+    ]
+  }
+}

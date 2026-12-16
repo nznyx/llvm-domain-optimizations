@@ -1,0 +1,103 @@
+{
+  "facts": {
+    "repeated_units": [
+      {
+        "unit": "input chunk",
+        "loop": "while (!input.empty())",
+        "body_behavior": "Checks chunk length and metadata; dispatches ID 0 to read_encoder, otherwise read_request. Successful decoding may call consume."
+      },
+      {
+        "unit": "header field",
+        "loop": "for (const auto &[name, value] : fields)",
+        "body_behavior": "Adds sizes and, when nonempty, first/last bytes to result."
+      },
+      {
+        "unit": "blocked section",
+        "loop": "while (decoder.get_num_blocked())",
+        "body_behavior": "Calls process_blocked; errors or stream == -1 stop processing, otherwise calls consume."
+      },
+      {
+        "unit": "byte",
+        "loop": "number(): for (unsigned char c : input.substr(0, bytes))",
+        "body_behavior": "Accumulates a big-endian integer."
+      }
+    ],
+    "callee_rows": {
+      "per input chunk": [
+        [
+          230,
+          "read_encoder",
+          [
+            71,
+            125,
+            221,
+            259
+          ]
+        ],
+        [
+          231,
+          "read_request",
+          [
+            232,
+            233,
+            234,
+            246,
+            252,
+            259,
+            260
+          ]
+        ]
+      ],
+      "per successfully decoded field section": [
+        [
+          236,
+          "process_blocked",
+          [
+            85,
+            105,
+            232,
+            233,
+            237,
+            246,
+            252
+          ]
+        ]
+      ],
+      "indirect callback": "consume(fields) is invoked after successful read_request, and for each nonterminal blocked section; it iterates fields."
+    },
+    "control_flow": [
+      "Short chunks, invalid metadata, decoder errors, and negative request status return nullopt.",
+      "A final nonzero blocked count returns nullopt.",
+      "The decoder is initialized before parsing and destroyed on function exit."
+    ],
+    "unreachable_or_rare": "The provided code has no explicit unreachable call. Error returns and the stream == -1 break are conditional paths; their frequency cannot be determined from source."
+  },
+  "hypotheses": {
+    "trip_counts": [
+      {
+        "loop": "outer input-chunk loop",
+        "point_estimate": 4,
+        "unit": "chunks per parse invocation",
+        "basis": "Hypothesis only; input size and chunking are unconstrained."
+      },
+      {
+        "loop": "number byte loop",
+        "point_estimate": 6,
+        "unit": "bytes per call",
+        "basis": "Hypothesis averaging the 8-byte ID and 4-byte size reads."
+      },
+      {
+        "loop": "header field loop",
+        "point_estimate": 8,
+        "unit": "fields per consume call",
+        "basis": "Hypothesis; field count is input-dependent."
+      },
+      {
+        "loop": "blocked-section loop",
+        "point_estimate": 1,
+        "unit": "iterations per encoder chunk",
+        "basis": "Hypothesis; may be zero or process multiple sections."
+      }
+    ]
+  }
+}

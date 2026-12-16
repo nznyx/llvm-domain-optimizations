@@ -1,0 +1,311 @@
+{
+  "model": "gpt-6.3-astra",
+  "requested": "gpt-6.3-astra",
+  "reasoning_effort": "medium",
+  "seconds": 32.31,
+  "usage": {
+    "completion_tokens": 1528,
+    "prompt_tokens": 1418,
+    "total_tokens": 2946
+  },
+  "answer": {
+    "code_facts": {
+      "entry": 6,
+      "outer_unit": "One successfully parsed HTTP request header",
+      "inner_unit": "One HTTP header field",
+      "termination": "Input exhausted or first error, zero consumption, or incomplete parse",
+      "body_skipped": true,
+      "explicit_loops": [
+        {
+          "function": 6,
+          "loop": "while (!input.empty())",
+          "unit": "request"
+        },
+        {
+          "function": 6,
+          "loop": "for (const auto &field : parser.get())",
+          "unit": "stored header field",
+          "parent": "request"
+        }
+      ]
+    },
+    "trip_count_hypotheses": [
+      {
+        "loop": "Requests per input",
+        "function": 6,
+        "estimate": 1,
+        "confidence": "low"
+      },
+      {
+        "loop": "Parser state transitions per successful request",
+        "function": 7,
+        "estimate": 3,
+        "confidence": "medium"
+      },
+      {
+        "loop": "Request method characters",
+        "function": 104,
+        "estimate": 3,
+        "confidence": "medium"
+      },
+      {
+        "loop": "Request target characters",
+        "function": 104,
+        "estimate": 16,
+        "confidence": "low"
+      },
+      {
+        "loop": "Header fields parsed per request",
+        "function": 106,
+        "estimate": 8,
+        "confidence": "low"
+      },
+      {
+        "loop": "Header name characters per field",
+        "function": 107,
+        "estimate": 12,
+        "confidence": "low"
+      },
+      {
+        "loop": "Header value characters per field",
+        "function": 109,
+        "estimate": 32,
+        "confidence": "low"
+      },
+      {
+        "loop": "Header name digest characters per field",
+        "function": 95,
+        "estimate": 12,
+        "confidence": "low"
+      },
+      {
+        "loop": "Header lookup comparisons per field",
+        "function": 110,
+        "estimate": 1,
+        "confidence": "medium"
+      },
+      {
+        "loop": "Tree search levels per insertion",
+        "function": 85,
+        "estimate": 3,
+        "confidence": "medium"
+      },
+      {
+        "loop": "Tree rebalancing iterations per insertion",
+        "function": 89,
+        "estimate": 1,
+        "confidence": "low"
+      },
+      {
+        "loop": "Tokens per applicable list-valued header",
+        "function": 112,
+        "estimate": 2,
+        "confidence": "low"
+      },
+      {
+        "loop": "Stored fields accumulated per request",
+        "function": 6,
+        "estimate": 8,
+        "confidence": "low"
+      },
+      {
+        "loop": "Fields released during request destruction",
+        "function": 26,
+        "estimate": 8,
+        "confidence": "low"
+      }
+    ],
+    "invocation_groups": {
+      "per_input": {
+        "ids": [
+          6
+        ],
+        "estimated_invocations": 1
+      },
+      "per_request": {
+        "direct_callees": [
+          7,
+          8
+        ],
+        "parser_stages": [
+          98,
+          104,
+          78,
+          105,
+          99,
+          100
+        ],
+        "inferred_indirect_callbacks": [
+          28,
+          32,
+          37
+        ],
+        "callback_descendants": [
+          56,
+          58,
+          66,
+          39
+        ],
+        "destruction": [
+          8,
+          26,
+          38
+        ],
+        "estimated_invocations_per_request": 1
+      },
+      "per_parsed_field": {
+        "parsing": [
+          107,
+          109,
+          110,
+          108
+        ],
+        "lookup": [
+          94,
+          95,
+          111
+        ],
+        "inferred_indirect_callbacks": [
+          30
+        ],
+        "storage": [
+          79,
+          80,
+          82,
+          83,
+          39,
+          81
+        ],
+        "tree_operations": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91
+        ],
+        "conditional_semantic_processing": [
+          96,
+          112,
+          113
+        ],
+        "estimated_fields_per_request": 8,
+        "note": "Individual lookup, tree, and semantic helpers are conditional; not every listed ID executes for every field."
+      },
+      "per_accumulated_field": {
+        "function": 6,
+        "callee_ids": [],
+        "estimated_invocations_per_request": 8,
+        "note": "Field access, size retrieval, and iteration appear inlined or absent from the supplied call graph."
+      },
+      "per_character": {
+        "candidate_functions": [
+          95,
+          104,
+          107,
+          109,
+          111
+        ],
+        "note": "Character scanning is inferred within these functions; separate per-character callees are not established."
+      }
+    },
+    "inferred_callback_edges": [
+      {
+        "from": 104,
+        "to": 28,
+        "unit": "request start line"
+      },
+      {
+        "from": 106,
+        "to": 30,
+        "unit": "accepted header field"
+      },
+      {
+        "from": 100,
+        "to": 32,
+        "unit": "completed header"
+      },
+      {
+        "from": 100,
+        "to": 37,
+        "unit": "completed skipped-body request"
+      }
+    ],
+    "conditional_and_rare_paths": {
+      "unknown_or_extension_method": [
+        59,
+        78,
+        38
+      ],
+      "list_header_validation": [
+        96,
+        112,
+        113
+      ],
+      "error_handling": [
+        57
+      ],
+      "exception_related": [
+        2,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "expected_trip_count_on_normal_input": 0
+    },
+    "normally_unreachable": {
+      "reason": "Request parser with skip(true) completes at the end of the header.",
+      "response_callback": [
+        29
+      ],
+      "body_processing": [
+        33,
+        34,
+        35,
+        36,
+        101,
+        102,
+        103,
+        114,
+        115
+      ],
+      "trailer_processing": [
+        31,
+        92,
+        93
+      ],
+      "estimated_invocations": 0
+    },
+    "limitations": [
+      "All numeric trip counts are hypotheses, not measurements.",
+      "Indirect callback edges are inferred from parser semantics, not explicitly present in the supplied direct-call graph.",
+      "Internal loop structures cannot be established exactly from function names and call edges.",
+      "A request body remaining after header consumption may cause the next outer iteration to fail.",
+      "Empty input executes zero request iterations."
+    ]
+  }
+}

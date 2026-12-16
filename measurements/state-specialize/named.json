@@ -1,0 +1,29 @@
+{
+  "plan": {
+    "beast": {
+      "case": 0,
+      "percent": 99,
+      "why": "Each fresh request parser begins in nothing_yet; it falls through start_line to fields, and skip(true) avoids body states."
+    },
+    "hpack": {
+      "case": 2,
+      "percent": 30,
+      "why": "After emitting a header, decoding resumes at OPCODE; common indexed and literal representations both pass through it."
+    },
+    "qpack": {
+      "case": 3,
+      "percent": 25,
+      "why": "After the request prefix establishes the base, each field representation is dispatched through OPCODE."
+    },
+    "itch": {
+      "case": 65,
+      "percent": 30,
+      "why": "AddOrder ('A') is commonly one of the most frequent messages in an ITCH order feed."
+    }
+  },
+  "usage": {
+    "completion_tokens": 587,
+    "prompt_tokens": 7609,
+    "total_tokens": 8196
+  }
+}
